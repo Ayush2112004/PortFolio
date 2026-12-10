@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Send, Mail, ShieldAlert } from "lucide-react";
+import { Send, Mail, ShieldAlert, Code2 } from "lucide-react";
 
 export const Contact = () => {
   const [focused, setFocused] = useState<string | null>(null);
@@ -52,11 +52,12 @@ export const Contact = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="relative">
-                <label className="font-mono text-xs text-[var(--text-secondary)] mb-2 block uppercase tracking-wider">
-                  Identification
+                <label htmlFor="contact-name" className="font-mono text-xs text-[var(--text-secondary)] mb-2 block uppercase tracking-wider">
+                  Name
                 </label>
                 <input
                   type="text"
+                  id="contact-name"
                   name="name"
                   required
                   onFocus={() => setFocused("name")}
@@ -67,11 +68,12 @@ export const Contact = () => {
                 {focused === "name" && <div className="absolute right-3 top-[38px] w-2 h-2 rounded-full bg-[var(--primary-accent)] animate-pulse" />}
               </div>
               <div className="relative">
-                <label className="font-mono text-xs text-[var(--text-secondary)] mb-2 block uppercase tracking-wider">
-                  Comm_Address
+                <label htmlFor="contact-email" className="font-mono text-xs text-[var(--text-secondary)] mb-2 block uppercase tracking-wider">
+                  Email
                 </label>
                 <input
                   type="email"
+                  id="contact-email"
                   name="email"
                   required
                   onFocus={() => setFocused("email")}
@@ -84,10 +86,11 @@ export const Contact = () => {
             </div>
 
             <div className="relative">
-              <label className="font-mono text-xs text-[var(--text-secondary)] mb-2 block uppercase tracking-wider">
-                Data_Payload
+              <label htmlFor="contact-message" className="font-mono text-xs text-[var(--text-secondary)] mb-2 block uppercase tracking-wider">
+                Message
               </label>
               <textarea
+                id="contact-message"
                 name="message"
                 required
                 rows={5}
@@ -133,7 +136,7 @@ export const Footer = () => (
           target="_blank"
           rel="noopener noreferrer"
           className="text-[var(--text-secondary)] hover:text-[var(--primary-accent)] transition-colors hover-trigger flex items-center justify-center w-10 h-10 rounded-full border border-white/5 bg-[var(--background)]"
-          title="LinkedIn Profile"
+          aria-label="LinkedIn profile"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
@@ -142,9 +145,18 @@ export const Footer = () => (
           </svg>
         </a>
         <a
+          href="https://github.com/Ayush2112004"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[var(--text-secondary)] hover:text-[var(--primary-accent)] transition-colors hover-trigger flex items-center justify-center w-10 h-10 rounded-full border border-white/5 bg-[var(--background)]"
+          aria-label="GitHub profile"
+        >
+          <Code2 size={18} aria-hidden="true" />
+        </a>
+        <a
           href="mailto:ayushrathi125@gmail.com"
           className="text-[var(--text-secondary)] hover:text-[var(--primary-accent)] transition-colors hover-trigger flex items-center justify-center w-10 h-10 rounded-full border border-white/5 bg-[var(--background)]"
-          title="ayushrathi125@gmail.com"
+          aria-label="Email Ayush Rathi"
         >
           <Mail size={18} />
         </a>
