@@ -2,8 +2,6 @@
 
 Personal software engineering portfolio built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, and React Three Fiber.
 
-**Live:** [Portfolio on Vercel](https://port-folio-eight-neon.vercel.app/)
-
 ## Featured projects
 
 - [TripSphere](https://github.com/Ayush2112004/TripSphere): travel booking platform with automated testing and Azure deployment.
