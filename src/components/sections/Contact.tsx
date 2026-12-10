@@ -20,11 +20,11 @@ export const Contact = () => {
           >
             <ShieldAlert size={28} />
             <h2 className="text-3xl md:text-5xl font-display font-bold text-[var(--text-primary)]">
-              SECURE_CONNECTION
+              CONTACT
             </h2>
           </motion.div>
           <p className="text-[var(--text-secondary)] font-mono text-sm max-w-md mx-auto">
-            Establish a direct neural link. All communications are encrypted end-to-end.
+            Get in touch about software engineering opportunities or project collaborations.
           </p>
         </div>
 

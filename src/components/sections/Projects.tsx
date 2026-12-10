@@ -1,38 +1,35 @@
 import { useRef } from "react";
 import { motion, useTransform, useSpring, useMotionValue } from "framer-motion";
-import { FolderGit2, ExternalLink, Code2 as Github, FolderLock } from "lucide-react";
+import { FolderGit2, Code2 as Github } from "lucide-react";
 
 const projects = [
   {
     id: "001",
-    title: "Mavelo Luxury Car Rental",
-    description: "Full-stack MERN application with secure booking workflows, REST APIs, and automated email confirmations using Nodemailer.",
-    tech: ["React.js", "Node.js", "MongoDB", "Tailwind CSS", "Framer Motion"],
-    github: "https://github.com/Ayush2112004",
-    demo: "https://github.com/Ayush2112004",
-    status: "MISSION_ACCOMPLISHED"
+    title: "TripSphere",
+    status: "TRAVEL_BOOKING",
+    description: "Built one checkout for flights, hotels, and holiday packages, with server-side pricing and Stripe test-mode payments. A four-job GitHub Actions pipeline ran 14 backend checks, published two Docker images to GHCR, and deployed to an Azure VM.",
+    tech: ["React", "Node.js", "Express.js", "MongoDB", "Docker", "GitHub Actions", "Azure"],
+    github: "https://github.com/Ayush2112004/TripSphere",
   },
   {
     id: "002",
-    title: "Road Damage Detection",
-    description: "Computer vision system using CNN models to detect and classify road damage with robust data augmentation pipelines.",
-    tech: ["Python", "TensorFlow", "Keras", "Machine Learning"],
-    github: "https://github.com/Ayush2112004",
-    demo: "https://github.com/Ayush2112004",
-    status: "MISSION_ACCOMPLISHED"
+    title: "Road Damage Detection System",
+    status: "COMPUTER_VISION",
+    description: "Fine-tuned MobileNetV2 to classify cracks, manholes, and potholes. Evaluated predictions with a confusion matrix and served them through a Flask image-upload app that flags confidence below 0.60 as uncertain.",
+    tech: ["Python", "TensorFlow", "Keras", "MobileNetV2", "Flask"],
+    github: "https://github.com/Ayush2112004/road-damage-detection-ml",
   },
   {
     id: "003",
-    title: "Smart Attendance System",
-    description: "Automated attendance tracking using real-time face recognition with OpenCV, featuring structured database logs and report generation.",
-    tech: ["Python", "OpenCV", "Database", "Face Recognition"],
-    github: "#",
-    demo: "#",
-    status: "MISSION_ACCOMPLISHED"
-  }
+    title: "BlogVerse",
+    status: "THREE_TIER_APP",
+    description: "Deployed a three-tier publishing app with React served by NGINX, an Express REST API, and MongoDB. The repo includes two multi-stage builds with non-root runtimes, Kubernetes manifests, and an AWS EKS deployment guide.",
+    tech: ["React", "NGINX", "Express.js", "MongoDB", "Docker", "Kubernetes"],
+    github: "https://github.com/PriyanshuSingh10114/BlogVerse-three-tier-deployment",
+  },
 ];
 
-const ProjectCard = ({ project, index }: any) => {
+const ProjectCard = ({ project, index }: { project: (typeof projects)[number]; index: number }) => {
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -80,14 +77,11 @@ const ProjectCard = ({ project, index }: any) => {
       
       <div className="flex justify-between items-start mb-8" style={{ transform: "translateZ(30px)" }}>
         <div className="p-3 bg-[var(--secondary-bg)] rounded-lg border border-[var(--primary-accent)]/30 text-[var(--primary-accent)]">
-          {project.status === "IN_PROGRESS" ? <FolderLock size={24} /> : <FolderGit2 size={24} />}
+          <FolderGit2 size={24} />
         </div>
         <div className="flex gap-4">
-          <a href={project.github} className="text-[var(--text-secondary)] hover:text-[var(--primary-accent)] transition-colors hover-trigger">
-            <Github size={20} />
-          </a>
-          <a href={project.demo} className="text-[var(--text-secondary)] hover:text-[var(--primary-accent)] transition-colors hover-trigger">
-            <ExternalLink size={20} />
+          <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`} className="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--primary-accent)] transition-colors hover-trigger">
+            <Github size={18} aria-hidden="true" /> Code
           </a>
         </div>
       </div>

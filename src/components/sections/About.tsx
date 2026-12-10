@@ -47,8 +47,7 @@ export const About = () => {
           
           <ProfileCard title="IDENTITY" icon={User} className="md:col-span-2 lg:col-span-2" delay={0.1}>
             <p className="text-lg md:text-xl leading-relaxed text-[var(--text-secondary)]">
-              I am a <span className="text-white font-medium">Computer Science undergraduate</span> at VIT Bhopal University. 
-              I am proficient in <span className="text-[var(--highlight)]">C++, Java, and Python</span> with hands-on experience in building scalable full-stack applications using the <span className="text-white font-medium">MERN stack</span>.
+              I’m a <span className="text-white font-medium">B.Tech Computer Science student</span> at VIT Bhopal. My projects span React and Node.js applications, Python and Flask APIs, and containerized deployments with Docker, Kubernetes, and GitHub Actions.
             </p>
           </ProfileCard>
 
@@ -63,31 +62,30 @@ export const About = () => {
               </div>
               <div className="flex justify-between items-center border-b border-white/5 pb-2">
                 <span className="text-[var(--text-secondary)] text-sm">Focus</span>
-                <span className="text-sm">SDE Opportunities</span>
+                <span className="text-sm">Software Engineering</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[var(--text-secondary)] text-sm">Coffee</span>
-                <span className="text-sm">Processing...</span>
+                <span className="text-[var(--text-secondary)] text-sm">Graduation</span>
+                <span className="text-sm">2027</span>
               </div>
             </div>
           </ProfileCard>
 
           <ProfileCard title="MISSION_OBJECTIVE" icon={Target} className="lg:col-span-2" delay={0.3}>
             <p className="text-[var(--text-secondary)] leading-relaxed">
-              Seeking Software Development Engineer opportunities to leverage my skills in Data Structures and Algorithms, backend development, REST APIs, and database design. 
-              I am driven to solve complex problems, having tackled 400+ coding challenges across platforms like LeetCode and Codeforces, and I aim to engineer robust, scalable solutions.
+              I’m looking for software engineering roles in full-stack, backend, cloud, or DevOps. I enjoy taking a feature from the API and database through testing, deployment, and health checks.
             </p>
           </ProfileCard>
 
           <div className="flex flex-col gap-6">
             <ProfileCard title="LOCATION" icon={MapPin} delay={0.4}>
               <p className="font-display text-xl">India</p>
-              <p className="text-[var(--text-secondary)] text-sm mt-1">Global Remote Ready</p>
+              <p className="text-[var(--text-secondary)] text-sm mt-1">Open to remote work or relocation</p>
             </ProfileCard>
 
             <ProfileCard title="EDUCATION" icon={GraduationCap} delay={0.5}>
               <p className="font-medium text-sm">VIT Bhopal University</p>
-              <p className="text-[var(--text-secondary)] text-xs mt-1">B.Tech CSE (8.5 CGPA) | 2023–2027</p>
+              <p className="text-[var(--text-secondary)] text-xs mt-1">B.Tech CSE (8.56 / 10 CGPA) | 2023–2027</p>
             </ProfileCard>
           </div>
 

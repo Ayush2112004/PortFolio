@@ -7,9 +7,8 @@ import { Download, ChevronRight, Code2, Database, Terminal, GitBranch } from "lu
 const roles = [
   "Software Engineer",
   "Full Stack Developer",
-  "MERN Stack Specialist",
-  "Machine Learning Enthusiast",
-  "Problem Solver"
+  "Cloud & DevOps",
+  "Applied Machine Learning"
 ];
 
 const Typewriter = () => {
@@ -138,7 +137,7 @@ export const Hero = () => {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.8 }}
           >
-            Computer Science undergraduate at VIT Bhopal University. Strong foundations in Data Structures & Algorithms with hands-on experience building scalable full-stack applications using the MERN stack.
+            I’m a B.Tech Computer Science student at VIT Bhopal (2027). I build full-stack web apps and APIs, automate deployments, and turn machine learning models into tools people can use.
           </motion.p>
 
           <motion.div
@@ -153,15 +152,15 @@ export const Hero = () => {
             >
               <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
               <span className="relative flex items-center gap-2">
-                Explore Mission <ChevronRight size={18} />
+                View Projects <ChevronRight size={18} />
               </span>
             </button>
             <a 
-              href="/Ayush_Rathi_Resume.pdf" 
+              href="/Ayush_Rathi_Resume.pdf?v=21"
               download="Ayush_Rathi_Resume.pdf"
               className="hover-trigger px-6 py-3 rounded-lg border border-[var(--text-secondary)]/30 text-[var(--text-primary)] font-medium hover:border-[var(--primary-accent)] hover:text-[var(--primary-accent)] hover:shadow-[0_0_15px_rgba(0,245,160,0.2)] transition-all duration-300 flex items-center gap-2"
             >
-              <Download size={18} /> Resume.pdf
+              <Download size={18} /> Download Résumé
             </a>
           </motion.div>
         </div>
@@ -193,21 +192,21 @@ export const Hero = () => {
             delay={1.0}
             icon={Terminal}
             title="EDUCATION"
-            value="8.5 CGPA"
+            value="8.56 / 10 CGPA"
             className="top-[70%] left-[2%] md:left-[-5%]"
           />
           <FloatingCard 
             delay={1.2}
             icon={Database}
             title="STACK"
-            value="MERN Active"
+            value="React · Node.js · Python"
             className="top-[15%] right-[2%] md:top-[20%] md:right-[-10%]"
           />
           <FloatingCard 
             delay={1.4}
             icon={GitBranch}
             title="CERTIFICATIONS"
-            value="AWS & Azure"
+            value="Azure Fundamentals (AZ-900)"
             className="top-[80%] right-[2%] md:right-[-5%]"
           />
         </div>

@@ -10,9 +10,9 @@ const brainLobes = [
     color: "#00E5FF",
     position: { x: -150, y: -100 },
     data: {
-      technologies: ["React.js", "Tailwind CSS", "Framer Motion", "Three.js"],
-      experience: "Tuned Society UI/UX",
-      projects: ["Mavelo Luxury Car Rental (UI)"]
+      technologies: ["React.js", "Next.js", "Tailwind CSS", "Framer Motion"],
+      experience: "Built responsive interfaces and connected them to REST APIs",
+      projects: ["TripSphere", "BlogVerse"]
     }
   },
   {
@@ -23,20 +23,20 @@ const brainLobes = [
     position: { x: 150, y: -100 },
     data: {
       technologies: ["Node.js", "Express.js", "REST APIs", "JWT"],
-      experience: "Tuned Society Backend",
-      projects: ["Mavelo Core API", "Smart Attendance API"]
+      experience: "Built booking, pricing, and publishing APIs",
+      projects: ["TripSphere", "BlogVerse"]
     }
   },
   {
-    id: "dsa",
-    label: "Logic Core (DSA)",
+    id: "delivery",
+    label: "Cloud & DevOps",
     icon: Cpu,
     color: "#00F5A0",
     position: { x: 0, y: -180 },
     data: {
-      technologies: ["C++", "Java", "Python", "Problem Solving"],
-      experience: "400+ Problems Solved",
-      projects: ["Competitive Programming", "Algorithmic Optimization"]
+      technologies: ["Docker", "Kubernetes", "GitHub Actions", "Azure"],
+      experience: "Automated builds, tests, container publishing, and deployment",
+      projects: ["TripSphere", "BlogVerse"]
     }
   },
   {
@@ -47,8 +47,8 @@ const brainLobes = [
     position: { x: -100, y: 100 },
     data: {
       technologies: ["MongoDB", "MySQL", "Database Design"],
-      experience: "Data Modeling for Tuned Society",
-      projects: ["Smart Attendance DB", "Mavelo DB"]
+      experience: "Modeled data for booking and publishing workflows",
+      projects: ["TripSphere", "BlogVerse"]
     }
   },
   {
@@ -58,9 +58,9 @@ const brainLobes = [
     color: "#FF0055",
     position: { x: 100, y: 100 },
     data: {
-      technologies: ["TensorFlow", "Keras", "OpenCV", "Python"],
-      experience: "Machine Learning Models",
-      projects: ["Road Damage Detection", "Smart Attendance (Face Rec)"]
+      technologies: ["TensorFlow", "Keras", "MobileNetV2", "Python"],
+      experience: "Fine-tuned and served an image classifier with Flask",
+      projects: ["Road Damage Detection System"]
     }
   }
 ];
@@ -169,7 +169,7 @@ export const AIBrain = () => {
                 
                 <div className="flex flex-col gap-4">
                   <div>
-                    <h4 className="text-[var(--text-secondary)] font-mono text-xs mb-1 uppercase tracking-wider">Experience</h4>
+                    <h4 className="text-[var(--text-secondary)] font-mono text-xs mb-1 uppercase tracking-wider">Applied Work</h4>
                     <p className="text-sm text-[var(--text-primary)]">{activeData.data.experience}</p>
                   </div>
                   <div>

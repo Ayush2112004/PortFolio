@@ -1,32 +1,22 @@
-# React + TypeScript + Vite
+# Ayush Rathi | Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal software engineering portfolio built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, and React Three Fiber.
 
-Currently, two official plugins are available:
+**Live:** [Portfolio on Vercel](https://port-folio-eight-neon.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Featured projects
 
-## React Compiler
+- [TripSphere](https://github.com/Ayush2112004/TripSphere): travel booking platform with automated testing and Azure deployment.
+- [Road Damage Detection System](https://github.com/Ayush2112004/road-damage-detection-ml): MobileNetV2 pavement classifier served through Flask.
+- [BlogVerse](https://github.com/PriyanshuSingh10114/BlogVerse-three-tier-deployment): three-tier publishing app with container builds and Kubernetes manifests.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local development
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm ci
+npm run dev
+npm run lint
+npm run build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The downloadable résumé is stored at `public/Ayush_Rathi_Resume.pdf`.

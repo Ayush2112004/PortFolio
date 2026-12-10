@@ -4,12 +4,12 @@ import { Clock } from "lucide-react";
 
 const logs = [
   {
-    id: "LOG_01",
-    role: "Full Stack Developer",
-    company: "Tuned Society",
-    period: "Feb 2026 - Present",
-    desc: "Developed a two-sided marketplace connecting users with verified garages. Built scalable backend services using Node.js, Express, MongoDB, and REST APIs. Implemented vendor onboarding, booking workflows, geolocation search, and real-time notifications."
-  }
+    id: "EDU_01",
+    role: "B.Tech, Computer Science and Engineering",
+    company: "VIT Bhopal University",
+    period: "2023–2027",
+    desc: "CGPA: 8.56/10. Project work includes full-stack development, cloud deployment, and applied machine learning.",
+  },
 ];
 
 export const Experience = () => {
@@ -33,7 +33,7 @@ export const Experience = () => {
             className="inline-flex items-center gap-4 mb-4"
           >
             <Clock className="text-[var(--primary-accent)]" />
-            <h2 className="text-3xl md:text-5xl font-display font-bold">SYSTEM_LOGS</h2>
+            <h2 className="text-3xl md:text-5xl font-display font-bold">EDUCATION_LOG</h2>
           </motion.div>
         </div>
 
