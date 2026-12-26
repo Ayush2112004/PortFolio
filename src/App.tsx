@@ -1,46 +1,62 @@
-import { useState } from 'react';
-import { SmoothScroll } from './components/layout/SmoothScroll';
-import { CustomCursor } from './components/ui/CustomCursor';
-import { BackgroundScene } from './components/3d/BackgroundScene';
-import { BootSequence } from './components/sections/BootSequence';
-import { Hero } from './components/sections/Hero';
-import { About } from './components/sections/About';
-import { TechStack } from './components/sections/TechStack';
-import { Projects } from './components/sections/Projects';
-import { Experience } from './components/sections/Experience';
-import { Achievements } from './components/sections/Achievements';
-import { AIBrain } from './components/sections/AIBrain';
-import { Contact, Footer } from './components/sections/Contact';
+import { useCallback, useState } from 'react';
+import { getProjectById, SKILL_PIECES, type PieceName, type ProjectId } from './data/portfolio';
+import { LoadingScreen } from './components/LoadingScreen';
+import { Header } from './components/Header';
+import { Hero } from './components/Hero';
+import { SkillBoard } from './components/SkillBoard';
+import { EngineeringProcess } from './components/EngineeringProcess';
+import { Projects } from './components/Projects';
+import { About } from './components/About';
+import { Credentials } from './components/Credentials';
+import { ResumeSection } from './components/ResumeSection';
+import { ContactFooter } from './components/ContactFooter';
+import { ProjectDialog } from './components/ProjectDialog';
 
-function App() {
-  const [bootComplete, setBootComplete] = useState(false);
+export function App() {
+  const [loadingDone, setLoadingDone] = useState(false);
+  const [activePiece, setActivePiece] = useState<PieceName>('Knight');
+  const [openProjectId, setOpenProjectId] = useState<ProjectId | null>(null);
+
+  const handleLoadingComplete = useCallback(() => {
+    setLoadingDone(true);
+  }, []);
+
+  const cyclePiece = () => {
+    const idx = SKILL_PIECES.findIndex((p) => p.name === activePiece);
+    const next = SKILL_PIECES[(idx + 1) % SKILL_PIECES.length];
+    setActivePiece(next.name);
+  };
+
+  const openProject = openProjectId ? getProjectById(openProjectId) : null;
 
   return (
-    <SmoothScroll>
-      <CustomCursor />
-      
-      {/* Background is always mounted but we might want it to reveal nicely */}
-      <BackgroundScene />
+    <div id="top" className="paper-grain min-h-screen bg-[#f4efe6] text-[#251b1c]">
+      {!loadingDone && <LoadingScreen onComplete={handleLoadingComplete} />}
 
-      <BootSequence onComplete={() => setBootComplete(true)} />
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
 
-      {/* Main Content - Only visible after boot */}
-      <main
-        className={`relative z-10 transition-opacity duration-1000 ${
-          bootComplete ? 'opacity-100' : 'opacity-0'
-        }`}
-      >
-        <Hero />
-        <About />
-        <TechStack />
-        <Projects />
-        <Experience />
-        <Achievements />
-        <AIBrain />
-        <Contact />
-        <Footer />
+      <Header />
+
+      <main id="main-content">
+        <Hero activePiece={activePiece} onCyclePiece={cyclePiece} />
+        <SkillBoard
+          activePieceName={activePiece}
+          onSelectPiece={setActivePiece}
+          onOpenProject={setOpenProjectId}
+        />
+        <EngineeringProcess onOpenProject={setOpenProjectId} />
+        <Projects onOpenProject={setOpenProjectId} />
+        <About activePiece={activePiece} />
+        <Credentials onOpenProject={setOpenProjectId} />
+        <ResumeSection />
       </main>
-    </SmoothScroll>
+
+      <ContactFooter />
+
+      <ProjectDialog project={openProject} onClose={() => setOpenProjectId(null)} />
+    </div>
   );
 }
 
